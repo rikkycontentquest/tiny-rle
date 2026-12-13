@@ -14,13 +14,17 @@ import { join } from "node:path";
 const INPUT_DIR = "/input";
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
+/** Collapse each run of repeated characters into "<runLength><char>". */
+const encodeLine = (line: string): string =>
+  line.replace(/(.)\1*/g, (run) => run.length + run[0]);
+
 const inputFile = readdirSync(INPUT_DIR)[0];
 const lines = readFileSync(join(INPUT_DIR, inputFile), "utf8").split("\n");
 const count = Number(lines[0]);
 
-const encoded = [];
+const encoded: string[] = [];
 for (let i = 1; i <= count; i++) {
-  encoded.push(lines[i].replace(/(.)\1*/g, (run) => run.length + run[0]));
+  encoded.push(encodeLine(lines[i]));
 }
 
 writeFileSync(
